@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>doIt! ✨ — Tasks</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+      <h1 class="app-title">do<span class="text-accent">it</span>! ✨</h1>
+      <p class="app-sub">all your tasks, organized</p>
+    </div>
+
+    <!-- Status tabs -->
+    <ul class="nav doit-tabs mb-4" id="statusTabs">
+      <li class="nav-item">
+        <button class="doit-tab active" data-status="all" onclick="switchTab('all', this)">
+          All <span class="tab-badge" id="badge-all">0</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="doit-tab" data-status="active" onclick="switchTab('active', this)">
+          🔵 Active <span class="tab-badge" id="badge-active">0</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="doit-tab" data-status="overdue" onclick="switchTab('overdue', this)">
+          🔴 Overdue <span class="tab-badge" id="badge-overdue">0</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="doit-tab" data-status="done" onclick="switchTab('done', this)">
+          ✅ Done <span class="tab-badge" id="badge-done">0</span>
+        </button>
+      </li>
+    </ul>
+
+    <!-- Task list area -->
+    <div id="task-section"></div>
+
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="bnav-link">
+      <i class="bi bi-house-fill"></i>
+      <span>Home</span>
+    </a>
+    <a href="tasks.html" class="bnav-link active">
+      <i class="bi bi-list-check"></i>
+      <span>Tasks</span>
+    </a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let currentTab = 'all';
+
+    function switchTab(status, btn) {
+      currentTab = status;
+      document.querySelectorAll('.doit-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTaskPage();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateBadges();
+      renderTaskPage();
+    });
+  </script>
+</body>
+</html>
